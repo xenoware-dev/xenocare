@@ -34,8 +34,7 @@ export async function createUser(actor: AuthUser, input: CreateUserInput) {
     }
   }
 
-  // email_confirm lets the user sign in with Google right away: Supabase links the
-  // Google identity to this account because the email is already verified.
+  // email_confirm lets the user sign in right away without confirming by email.
   const { data, error } = await supabaseAdmin.auth.admin.createUser({
     email: input.email,
     password: input.password,

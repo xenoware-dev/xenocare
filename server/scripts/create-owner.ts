@@ -4,7 +4,6 @@
  *   npm run create-owner -w server -- owner@clinic.in "Owner Name"
  *
  * The password is asked for interactively (min 8 chars), or taken from OWNER_PASSWORD.
- * Leave it empty for a Google-only account (sign in with the Google account of that email).
  * Safe to re-run: an existing user with that email is promoted to owner and reactivated.
  */
 import { createInterface } from 'node:readline/promises';
@@ -19,7 +18,7 @@ if (!email || !email.includes('@')) {
 async function askPassword() {
   if (process.env.OWNER_PASSWORD !== undefined) return process.env.OWNER_PASSWORD;
   const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const password = await rl.question('Password for the owner (min 8 chars, empty = Google sign-in only): ');
+  const password = await rl.question('Password for the owner (min 8 chars): ');
   rl.close();
   return password;
 }
@@ -47,10 +46,10 @@ async function main() {
     console.log(`Existing user ${email} promoted to owner.`);
   } else {
     const password = await askPassword();
-    if (password && password.length < 8) throw new Error('Password must be at least 8 characters');
+    if (!password || password.length < 8) throw new Error('Password must be at least 8 characters');
     const { data, error } = await supabaseAdmin.auth.admin.createUser({
       email,
-      password: password || undefined,
+      password,
       email_confirm: true,
       user_metadata: { full_name: fullName },
       app_metadata: { role: 'owner' },

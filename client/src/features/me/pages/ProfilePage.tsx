@@ -95,7 +95,7 @@ export function ProfilePage() {
               <div className="min-w-0">
                 <p className="truncate font-medium">{profile.email}</p>
                 <Badge variant="secondary">{ROLE_LABEL[profile.role]}</Badge>
-                <p className="mt-1 text-xs text-muted-foreground">You sign in with this Google account.</p>
+                <p className="mt-1 text-xs text-muted-foreground">You sign in with this email and your password.</p>
               </div>
             </div>
             {canEditSelf ? (

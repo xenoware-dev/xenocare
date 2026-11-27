@@ -42,8 +42,8 @@ export interface CreateStaffInput {
   primary_branch_id?: string;
   designation?: string;
   therapy_types: TherapyType[];
-  /** Omit for Google-only sign-in. */
-  password?: string;
+  /** Google sign-in is disabled for now; every account needs a password. */
+  password: string;
 }
 
 /** Express creates the auth user (service role), profile, branches and staff details. */

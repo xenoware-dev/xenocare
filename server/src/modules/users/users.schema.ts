@@ -6,8 +6,8 @@ export const staffRoleSchema = z.enum(['admin', 'therapist']);
 
 export const createUserSchema = z.object({
   email: z.email(),
-  /** Optional: without a password the user signs in with Google (same email). */
-  password: z.string().min(8).optional(),
+  /** Google sign-in is disabled for now; every account needs a password. */
+  password: z.string().min(8),
   full_name: z.string().min(1),
   phone: z.string().optional(),
   role: staffRoleSchema,

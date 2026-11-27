@@ -69,7 +69,7 @@ export function StaffPage() {
         description={
           profile?.role === 'owner'
             ? 'You add branch admins. Each branch admin adds the therapists of their branch.'
-            : 'Therapists of your branches. They sign in with the Google account you register here.'
+            : 'Therapists of your branches. They sign in with the email and password you register here.'
         }
         actions={
           canManage && (

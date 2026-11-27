@@ -15,6 +15,9 @@ import { AccountAccessError } from '@/providers/AuthProvider';
 /** Where to go after the Google redirect returns to /login. */
 const REDIRECT_KEY = 'xenocare.redirectAfterLogin';
 
+/** Google sign-in is disabled for now; email/password is the only way in. Flip this to bring it back. */
+const GOOGLE_SIGNIN_ENABLED = false;
+
 const schema = z.object({
   email: z.email('Enter a valid email'),
   password: z.string().min(1, 'Enter your password'),
@@ -49,7 +52,7 @@ export function LoginPage() {
   const location = useLocation();
   const [error, setError] = useState<string | null>(null);
   const [googleBusy, setGoogleBusy] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(!GOOGLE_SIGNIN_ENABLED);
   const { register, handleSubmit, formState } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   const from = (location.state as { from?: string } | null)?.from ?? '/';
@@ -130,14 +133,16 @@ export function LoginPage() {
           <div className="space-y-2 text-center lg:text-left">
             <Logo className="mb-8 justify-center lg:hidden" />
             <h1 className="text-4xl font-extrabold tracking-tight">Welcome back</h1>
-            <p className="text-muted-foreground">Sign in with the Google account your clinic registered.</p>
+            <p className="text-muted-foreground">Sign in with your email and password.</p>
           </div>
 
           <div className="space-y-4">
-            <Button type="button" size="lg" variant="outline" className="h-13 w-full gap-3 rounded-2xl text-base shadow-soft" onClick={onGoogle} disabled={googleBusy || loading}>
-              {googleBusy || loading ? <Loader2 className="animate-spin" aria-hidden /> : <GoogleIcon />}
-              Continue with Google
-            </Button>
+            {GOOGLE_SIGNIN_ENABLED && (
+              <Button type="button" size="lg" variant="outline" className="h-13 w-full gap-3 rounded-2xl text-base shadow-soft" onClick={onGoogle} disabled={googleBusy || loading}>
+                {googleBusy || loading ? <Loader2 className="animate-spin" aria-hidden /> : <GoogleIcon />}
+                Continue with Google
+              </Button>
+            )}
 
             {shownError && (
               <div className="flex gap-2 rounded-lg border border-destructive/30 bg-danger-soft p-3 text-sm text-destructive" role="alert">

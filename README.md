@@ -72,14 +72,18 @@ Create the first owner (once). Safe to re-run; it promotes an existing user inst
 npm run create-owner -w server -- owner@clinic.in "Owner Name"   # asks for a password
 ```
 
-### Google sign-in (invite-only)
+### Sign-in (email + password, invite-only)
 
-Staff sign in with Google, but only emails added on the **Staff** page (or via `create-owner`) get in.
+During development Google sign-in is switched off (`GOOGLE_SIGNIN_ENABLED` in
+`client/src/features/auth/pages/LoginPage.tsx`). Staff sign in with the email and password set
+when they were added on the **Staff** page (or via `create-owner`).
 
 Workflow: the **owner** creates branches and branch admins (and views everything). A **branch
 admin** adds therapists, registers patients and books appointments for their own branches.
 **Therapists** see their own schedule and assigned patients. Enforced by the UI, Express and RLS
 (migration `20261014000014_role_workflow.sql`).
+
+Only needed once `GOOGLE_SIGNIN_ENABLED` is turned back on:
 
 1. Google Cloud → APIs & Services → OAuth consent screen (External), then
    Credentials → Create OAuth client ID → Web application:

@@ -30,7 +30,7 @@ const schema = z.object({
   branch_ids: z.array(z.string()).min(1, 'Pick at least one branch'),
   designation: z.string().trim().optional(),
   therapy_types: z.array(z.enum(['speech', 'ot', 'physio', 'other'])),
-  password: z.union([z.literal(''), z.string().min(8, 'At least 8 characters')]).optional(),
+  password: z.string().min(8, 'At least 8 characters'),
 });
 type FormValues = z.infer<typeof schema>;
 
@@ -69,12 +69,10 @@ export function AddStaffDialog({ open, onOpenChange }: { open: boolean; onOpenCh
         branch_ids: v.branch_ids,
         designation: v.designation || undefined,
         therapy_types: v.role === 'therapist' ? v.therapy_types : [],
-        password: v.password || undefined,
+        password: v.password,
       });
       toast.success(`${v.full_name} added`, {
-        description: v.password
-          ? 'They can sign in with Google or with the password you set.'
-          : `They can now sign in with Google using ${v.email}.`,
+        description: `They can now sign in with ${v.email} and the password you set.`,
       });
       onOpenChange(false);
     } catch (err) {
@@ -91,7 +89,7 @@ export function AddStaffDialog({ open, onOpenChange }: { open: boolean; onOpenCh
             {role === 'admin'
               ? 'Branch admins add therapists, patients and appointments for their branches.'
               : 'Therapists see their own appointments and assigned patients.'}{' '}
-            They sign in with Google using this email.
+            They sign in with this email and password.
           </DialogDescription>
         </DialogHeader>
 
@@ -100,7 +98,7 @@ export function AddStaffDialog({ open, onOpenChange }: { open: boolean; onOpenCh
             <Input id="full_name" {...register('full_name')} />
           </Field>
 
-          <Field label="Email (Google account)" id="email" error={formState.errors.email?.message}>
+          <Field label="Email" id="email" error={formState.errors.email?.message}>
             <Input id="email" type="email" autoComplete="off" {...register('email')} />
           </Field>
 
@@ -143,9 +141,9 @@ export function AddStaffDialog({ open, onOpenChange }: { open: boolean; onOpenCh
           )}
 
           <Field
-            label="Password (optional)"
+            label="Password"
             id="password"
-            hint="Leave empty for Google-only sign-in."
+            hint="At least 8 characters."
             error={formState.errors.password?.message}
           >
             <Input id="password" type="password" autoComplete="new-password" {...register('password')} />
